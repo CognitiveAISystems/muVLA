@@ -88,21 +88,30 @@ Training:
 ## Checkpoints
 
 Fine-tuned μVLA checkpoints are on the Hugging Face Hub under the
-[**mu-vla**](https://huggingface.co/mu-vla/models) organization. All three are step-150000
-runs with 64 memory tokens and cosine learning-rate scheduling; they differ in the benchmark
-and in the TBPTT truncation length.
+[**mu-vla**](https://huggingface.co/mu-vla/models) organization. All are step-150000 runs.
+The three memory checkpoints use 64 memory tokens and cosine learning-rate scheduling and
+differ in the benchmark and in the TBPTT truncation length; the fourth is the memoryless
+ablation described below.
 
-| Checkpoint | Benchmark | TBPTT | Training recipe |
-|---|---|---|---|
-| [`mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k8-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k8-tbptt) | MIKASA-Robo, 5 tasks | 8 | [MIKASA.md](MIKASA.md) |
-| [`mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k2-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k2-tbptt) | MIKASA-Robo, 5 tasks | 2 | [MIKASA.md](MIKASA.md) |
-| [`mu-vla-openvla-oft-libero-4-tasks-m64-k8-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-libero-4-tasks-m64-k8-tbptt) | LIBERO, 4 suites | 8 | [LIBERO.md](LIBERO.md) |
+| Checkpoint | Benchmark | Memory | TBPTT | Training recipe |
+|---|---|---|---|---|
+| [`mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k8-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k8-tbptt) | MIKASA-Robo, 5 tasks | 64 tokens | 8 | [MIKASA.md](MIKASA.md) |
+| [`mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k2-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-mikasa-robo-5-tasks-m64-k2-tbptt) | MIKASA-Robo, 5 tasks | 64 tokens | 2 | [MIKASA.md](MIKASA.md) |
+| [`mu-vla-openvla-oft-libero-4-tasks-m64-k8-tbptt`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-libero-4-tasks-m64-k8-tbptt) | LIBERO, 4 suites | 64 tokens | 8 | [LIBERO.md](LIBERO.md) |
+| [`mu-vla-openvla-oft-mikasa-robo-5-tasks-no-memory`](https://huggingface.co/mu-vla/mu-vla-openvla-oft-mikasa-robo-5-tasks-no-memory) | MIKASA-Robo, 5 tasks | none | — | [MIKASA.md](MIKASA.md) |
+
+The last row is the memoryless ablation: plain OpenVLA-OFT, no memory tokens and no recurrent
+state, fine-tuned on the same five MIKASA-Robo-VLA tasks with the same episodic dataloader for
+the same 150000 steps, so that any gain from the memory checkpoints can be attributed to the
+memory module rather than to the data or the task mixture. It uses the original OpenVLA-OFT
+constant-then-decay learning-rate schedule instead of the cosine one.
 
 Each repository is a complete evaluation-ready checkpoint directory: the LoRA-merged model
 as sharded `safetensors`, the LoRA adapter on its own under `lora_adapter/`, the action head,
 the proprio projector, the memory module, `dataset_statistics.json` (needed to unnormalize
 actions) and `memory_meta.json` (the memory hyperparameters, auto-detected at evaluation
-time). Roughly 16 GB each.
+time). Roughly 16 GB each. The memoryless checkpoint ships the same layout minus the memory
+module and `memory_meta.json`, and is loaded as plain OpenVLA-OFT.
 
 ```bash
 export CKPT_DIR="$PWD/my_checkpoints/mu-vla-mikasa-5-m64-k8"
