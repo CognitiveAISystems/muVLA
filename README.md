@@ -3,7 +3,7 @@
 # μVLA: On Recurrent Memory for Partially Observable Manipulation in VLA Models
 
 [![arXiv](https://img.shields.io/badge/arXiv-2606.12497-b31b1b?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2606.12497)
-[![Project page](https://img.shields.io/badge/Project-Website-4c6ef5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://avanturist322.github.io/mu-vla/)
+[![Project page](https://img.shields.io/badge/Project-Website-4c6ef5?style=for-the-badge&logo=googlechrome&logoColor=white)](https://egor-cherepanov.com/projects/muvla/)
 [![Checkpoints](https://img.shields.io/badge/🤗%20Checkpoints-mu--vla-ffce3a?style=for-the-badge)](https://huggingface.co/mu-vla/models)
 [![License](https://img.shields.io/badge/License-MIT-2f9e44?style=for-the-badge)](LICENSE)
 
